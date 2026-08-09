@@ -1,0 +1,17 @@
+name: file-size ceiling
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  ceiling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Enforce 1000-line ceiling
+        run: python3 tools/check_file_ceiling.py .
+      - name: Enforce prose hygiene (no dashes/emoji/AI-speak)
+        run: python3 tools/check_prose_hygiene.py .

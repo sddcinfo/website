@@ -1,0 +1,69 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'How MeetingScribe Works | sddc.info';
+const description =
+  'How MeetingScribe runs a multilingual meeting end to end: plug in the appliance, guests join over Wi-Fi or watch the HDMI display, and the room hears live interpretation. No cloud.';
+const canonicalURL = '/meeting-scribe/how-it-works';
+
+const steps = [
+  { n: 1, title: 'Power on the appliance', body: 'The Dell Pro Max with GB10 boots the full transcription, translation, and speech stack locally. No internet connection is required to run a meeting.' },
+  { n: 2, title: 'Connect a speakerphone and a monitor', body: 'The room speakerphone captures audio and plays interpretation. An HDMI monitor shows the live English and Japanese translate view by itself, no operator needed.' },
+  { n: 3, title: 'Guests join over Wi-Fi', body: 'Guests scan a QR code to join the local hotspot and open the live view on their phones, choosing the language they want to read and hear.' },
+  { n: 4, title: 'Speak naturally', body: 'As people talk, MeetingScribe transcribes, translates, and speaks the interpretation in real time. Upload a slide deck and it is translated alongside the talk.' },
+  { n: 5, title: 'Review afterward', body: 'The meeting can be reviewed and exported with the original and translated transcript aligned. Nothing leaves the appliance unless you export it.' },
+];
+
+const standalone = [
+  'Dell Pro Max with GB10 (the appliance)',
+  'A USB speakerphone for room audio and physical control',
+  'An HDMI monitor for the live translate view',
+];
+---
+
+<Layout title={title} description={description} canonicalURL={canonicalURL} image="/dell-pro-max-gb10.png">
+  <div class="glass-card p-6 mb-6">
+    <h1 class="text-4xl font-bold text-gradient mb-3">How it works</h1>
+    <p class="text-lg text-gray-600 dark:text-gray-300">
+      From a cold appliance to a live multilingual meeting in five steps.
+    </p>
+  </div>
+
+  <div class="glass-card p-6 mb-6">
+    <div class="flex flex-col gap-4">
+      {steps.map((s) => (
+        <div class="accent-border-card flex items-start gap-4">
+          <div class="text-3xl font-bold text-gradient shrink-0 w-10 text-center">{s.n}</div>
+          <div>
+            <h3 class="font-bold mb-1 text-gray-900 dark:text-gray-100">{s.title}</h3>
+            <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{s.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="glass-card p-6 mb-6">
+    <h2 class="text-xl font-bold mb-4 text-primary-700 dark:text-primary-400 border-b-2 border-primary-200 dark:border-primary-800 pb-2">
+      Standalone, no laptop
+    </h2>
+    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      The default bilingual translate view runs without an operator. Anything beyond it
+      (room layout, voice enrollment, audio routing) is available from the admin panel,
+      but a basic meeting needs only three things:
+    </p>
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {standalone.map((item) => (
+        <li class="stat-card text-sm text-gray-800 dark:text-gray-200">{item}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="glass-card p-6">
+    <h2 class="text-xl font-bold mb-3 text-primary-700 dark:text-primary-400">See the full picture</h2>
+    <p class="text-gray-700 dark:text-gray-300 mb-4">
+      The technical wiki covers the architecture, models, and APIs in depth.
+    </p>
+    <a href="https://sddcinfo.github.io/meetingscribe/" class="btn btn-primary" rel="noopener">Open the technical wiki</a>
+  </div>
+</Layout>

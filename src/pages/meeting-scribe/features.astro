@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'MeetingScribe Features | sddc.info';
+const description =
+  'A full breakdown of MeetingScribe: multilingual ASR, live translation, spoken interpretation, speaker diarization, slide translation, captive-portal guest access, and standalone operation.';
+const canonicalURL = '/meeting-scribe/features';
+
+const groups = [
+  {
+    heading: 'Transcription and translation',
+    items: [
+      { name: 'Multilingual ASR', body: 'Speech recognition across 52 languages with automatic language detection, so speakers do not have to declare a language up front.' },
+      { name: 'Live translation', body: '20 supported language pairs. Each utterance is translated as it is spoken and shown beside the original in a bilingual transcript.' },
+      { name: 'Speaker diarization', body: 'Turns are attributed to speakers, with optional voice enrollment so named participants are labeled consistently.' },
+    ],
+  },
+  {
+    heading: 'Audio and interpretation',
+    items: [
+      { name: 'Spoken interpretation (TTS)', body: 'Translated speech is synthesized and played into the room and to guests, turning a one-language talk into a multilingual one.' },
+      { name: 'Room speakerphone control', body: 'Start and stop a meeting and turn interpretation on or off from the physical speakerphone, no laptop required.' },
+      { name: 'Per-listener language', body: 'Each guest picks the language they want to hear and read, independently of the speaker.' },
+    ],
+  },
+  {
+    heading: 'Documents and display',
+    items: [
+      { name: 'Slide translation', body: 'Upload a PPTX and every slide is translated and re-rendered, so the deck reads in the audience language next to the original.' },
+      { name: 'Standalone HDMI display', body: 'Connect a monitor and the appliance shows the live bilingual translate view by itself, with no operator and no laptop.' },
+      { name: 'Bilingual transcript export', body: 'Meetings can be reviewed and downloaded afterward with the original and translated text aligned.' },
+    ],
+  },
+  {
+    heading: 'Access and privacy',
+    items: [
+      { name: 'Captive-portal guest join', body: 'Guests scan a QR code to join a local Wi-Fi hotspot and reach the live view, with PIN-gated access.' },
+      { name: 'On-prem, no egress', body: 'All models and data stay on the appliance. Nothing is sent to a cloud service, so confidential meetings stay confidential.' },
+      { name: 'GB10 optimized', body: 'Tuned to run the full transcription, translation, and speech stack on a single Dell Pro Max with GB10.' },
+    ],
+  },
+];
+---
+
+<Layout title={title} description={description} canonicalURL={canonicalURL} image="/dell-pro-max-gb10.png">
+  <div class="glass-card p-6 mb-6">
+    <h1 class="text-4xl font-bold text-gradient mb-3">Features</h1>
+    <p class="text-lg text-gray-600 dark:text-gray-300">
+      Everything MeetingScribe does, running privately on one appliance.
+    </p>
+  </div>
+
+  {groups.map((g) => (
+    <div class="glass-card p-6 mb-6">
+      <h2 class="text-xl font-bold mb-4 text-primary-700 dark:text-primary-400 border-b-2 border-primary-200 dark:border-primary-800 pb-2">
+        {g.heading}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {g.items.map((it) => (
+          <div class="accent-border-card">
+            <h3 class="font-bold mb-1 text-gray-900 dark:text-gray-100">{it.name}</h3>
+            <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{it.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+
+  <div class="glass-card p-6">
+    <h2 class="text-xl font-bold mb-3 text-primary-700 dark:text-primary-400">Want the standalone setup?</h2>
+    <p class="text-gray-700 dark:text-gray-300 mb-4">
+      A GB10, a speakerphone, and an HDMI monitor are enough to run a meeting end to end.
+    </p>
+    <a href="/meeting-scribe/how-it-works" class="btn btn-primary">How it works</a>
+  </div>
+</Layout>

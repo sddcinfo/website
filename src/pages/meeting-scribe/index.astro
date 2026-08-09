@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'MeetingScribe | On-prem live meeting translation appliance';
+const description =
+  'MeetingScribe turns a single Dell Pro Max with GB10 into a private, real-time multilingual meeting appliance: live bilingual transcripts, spoken interpretation, and slide translation, with no cloud and no data egress.';
+const canonicalURL = '/meeting-scribe';
+
+const WIKI_URL = 'https://sddcinfo.github.io/meetingscribe/';
+
+const highlights = [
+  {
+    icon: '🗣️',
+    title: 'Live bilingual transcript',
+    body: 'Every utterance is transcribed and translated in real time, shown side by side. English and Japanese by default, 20 language pairs supported.',
+  },
+  {
+    icon: '🎧',
+    title: 'Spoken interpretation',
+    body: 'Translated speech (TTS) is played back into the room and to guests on their phones, so a mixed-language meeting just works.',
+  },
+  {
+    icon: '📊',
+    title: 'Slide translation',
+    body: 'Upload a PPTX and each slide is translated and re-rendered, so the deck reads in the audience language alongside the talk.',
+  },
+  {
+    icon: '🔒',
+    title: 'Private by design',
+    body: 'Everything runs on the appliance. No cloud calls, no accounts. Nothing leaves the room. The models live on the box.',
+  },
+];
+
+const stats = [
+  { value: '52', label: 'languages auto-detected for transcription' },
+  { value: '20', label: 'language pairs for live translation' },
+  { value: '1', label: 'appliance: GB10 + speakerphone + a monitor' },
+];
+---
+
+<Layout title={title} description={description} canonicalURL={canonicalURL} image="/dell-pro-max-gb10.png">
+  <div class="hero-gradient">
+    <h1>MeetingScribe</h1>
+    <p>Real-time multilingual meetings on a single private appliance. Live bilingual transcripts, spoken interpretation, and translated slides, all running on a Dell Pro Max with GB10. No cloud, no data egress.</p>
+    <a href="/meeting-scribe/features" class="btn btn-primary">Explore the features</a>
+  </div>
+
+  <div class="glass-card p-6 mb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+      <img
+        src="/dell-pro-max-gb10.png"
+        alt="Dell Pro Max with GB10, the MeetingScribe appliance"
+        width="800"
+        height="600"
+        loading="lazy"
+        class="rounded-xl w-full h-auto"
+      />
+      <div>
+        <h2 class="text-2xl font-bold text-gradient mb-3">One box, the whole meeting</h2>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          Guests join a local Wi-Fi hotspot by scanning a QR code and read the live
+          translation on their own phones. The room hears the interpretation through
+          the speakerphone. An operator can drive everything from the admin panel, or
+          run the meeting hands-off with just the speakerphone and an HDMI monitor.
+        </p>
+        <a href="/meeting-scribe/how-it-works" class="btn btn-primary">See how it works</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-grid mb-6">
+    {highlights.map((h) => (
+      <div class="glass-card p-6">
+        <div class="text-3xl mb-3">{h.icon}</div>
+        <h3 class="text-lg font-bold mb-2 text-primary-700 dark:text-primary-400">{h.title}</h3>
+        <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{h.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    {stats.map((s) => (
+      <div class="stat-card text-center">
+        <div class="text-4xl font-bold text-gradient">{s.value}</div>
+        <div class="text-sm text-gray-600 dark:text-gray-300 mt-2">{s.label}</div>
+      </div>
+    ))}
+  </div>
+
+  <div class="glass-card p-6">
+    <h2 class="text-xl font-bold mb-3 text-primary-700 dark:text-primary-400">Go deeper</h2>
+    <p class="text-gray-700 dark:text-gray-300 mb-4">
+      The full technical wiki documents the architecture, models, and APIs end to end,
+      with line-level citations into the source.
+    </p>
+    <a href={WIKI_URL} class="btn btn-primary" rel="noopener">Open the technical wiki</a>
+  </div>
+</Layout>

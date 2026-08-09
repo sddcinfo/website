@@ -1,0 +1,166 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalURL: string;
+  image?: string;
+  type?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalURL,
+  image = '/rack-hero.jpeg',
+  type = 'website'
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content="SDDC.info" />
+    <meta name="keywords" content="home lab, kubernetes, automation, devops, infrastructure as code, software-defined datacenter, homelab, self-hosted, proxmox, containers, docker" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <link rel="canonical" href={`https://sddc.info${canonicalURL}`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={`https://sddc.info${canonicalURL}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`https://sddc.info${image}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="SDDC.info" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={`https://sddc.info${canonicalURL}`} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={`https://sddc.info${image}`} />
+    
+    <title>{title}</title>
+    <Font cssVariable="--font-inter" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "SDDC.info",
+        "url": "https://sddc.info",
+        "description": "Home lab automation and software-defined datacenter documentation. Learn how to build and manage a production-grade Kubernetes cluster on compact hardware.",
+        "author": {
+          "@type": "Organization",
+          "name": "SDDC.info",
+          "email": "contact@sddc.info"
+        },
+        "inLanguage": "en-US",
+        "copyrightYear": "2026",
+        "keywords": "home lab, kubernetes, automation, devops, infrastructure as code, software-defined datacenter, homelab, self-hosted"
+      }
+    </script>
+  </head>
+  <body>
+    <script is:inline>
+      // Apply dark mode synchronously before first paint to prevent flash
+      (function() {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.body.classList.add('dark-mode');
+        }
+      })();
+    </script>
+    <button class="mobile-nav-toggle" aria-label="Open navigation">☰</button>
+    <div class="main-container">
+      <nav class="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-header">
+          <a href="/" aria-label="SDDC.info homepage">sddc.info</a>
+        </div>
+        <div class="sidebar-nav">
+          <h3 id="main-nav">Main</h3>
+          <ul role="list" aria-labelledby="main-nav">
+            <li><a href="/" class={Astro.url.pathname === '/' ? 'active' : ''}>Home</a></li>
+            <li><a href="/hardware" class={Astro.url.pathname === '/hardware' ? 'active' : ''}>Hardware</a></li>
+            <li><a href="/performance" class={Astro.url.pathname === '/performance' ? 'active' : ''}>Performance</a></li>
+            <li><a href="/inventory" class={Astro.url.pathname === '/inventory' ? 'active' : ''}>Inventory</a></li>
+            <li><a href="/contact" class={Astro.url.pathname === '/contact' ? 'active' : ''}>Contact</a></li>
+          </ul>
+          <h3 id="product-nav">MeetingScribe</h3>
+          <ul role="list" aria-labelledby="product-nav">
+            <li><a href="/meeting-scribe" class={Astro.url.pathname === '/meeting-scribe' ? 'active' : ''}>Overview</a></li>
+            <li><a href="/meeting-scribe/features" class={Astro.url.pathname === '/meeting-scribe/features' ? 'active' : ''}>Features</a></li>
+            <li><a href="/meeting-scribe/how-it-works" class={Astro.url.pathname === '/meeting-scribe/how-it-works' ? 'active' : ''}>How it works</a></li>
+          </ul>
+          <h3 id="docs-nav">Documentation</h3>
+          <ul role="list" aria-labelledby="docs-nav">
+            <li><a href="/documentation" class={Astro.url.pathname === '/documentation' ? 'active' : ''}>Overview</a></li>
+            <li><a href="/provisioning-server" class={Astro.url.pathname === '/provisioning-server' ? 'active' : ''}>Provisioning Server</a></li>
+            <li><a href="/kubernetes-cluster" class={Astro.url.pathname === '/kubernetes-cluster' ? 'active' : ''}>Kubernetes Cluster</a></li>
+            <li><a href="/workflow" class={Astro.url.pathname === '/workflow' ? 'active' : ''}>Workflow</a></li>
+            <li><a href="/release-process" class={Astro.url.pathname === '/release-process' ? 'active' : ''}>Release Process</a></li>
+            <li><a href="/journey" class={Astro.url.pathname === '/journey' ? 'active' : ''}>The Journey</a></li>
+          </ul>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Switch between light and dark themes">
+          <span aria-hidden="true">🌙</span> Toggle Dark Mode
+        </button>
+      </nav>
+      <main class="main-content">
+        <div class="content-wrapper">
+          <slot />
+        </div>
+      </main>
+    </div>
+    <script>
+      // Unregister legacy service worker for returning visitors
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        // Enable theme transitions only after first paint (prevents flash)
+        requestAnimationFrame(() => {
+          document.body.style.transition = 'background-color 0.2s, color 0.2s';
+        });
+
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.mobile-nav-toggle');
+        const themeToggle = document.getElementById('theme-toggle');
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('is-open');
+          });
+        }
+
+        if (themeToggle) {
+          themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+              localStorage.setItem('theme', 'dark');
+            } else {
+              localStorage.setItem('theme', 'light');
+            }
+          });
+        }
+
+      });
+    </script>
+  </body>
+</html>
